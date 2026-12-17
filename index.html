@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASKO — премиальная техника для вашего дома</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Playfair+Display:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-1: #0b0f14;
+    --bg-2: #142030;
+    --accent: #9fc6d9;
+    --accent-2: #d8c9a8;
+    --text: #e9eef3;
+    --muted: #9aa8b5;
+    --glass-border: rgba(255,255,255,.12);
+    --radius: clamp(16px, 2vw, 24px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background: linear-gradient(-45deg, var(--bg-1), var(--bg-2), #0e1a26, #1a2a3a);
+    background-size: 400% 400%;
+    animation: gradientShift 20s ease infinite;   /* фон — анимация разрешена */
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* декоративные элементы */
+  .orb {
+    position: fixed; border-radius: 50%; filter: blur(60px); opacity: .25;
+    pointer-events: none; z-index: 0;
+    animation: sway 14s ease-in-out infinite;
+  }
+  .orb.a { width: clamp(200px, 30vw, 420px); height: clamp(200px, 30vw, 420px); background: var(--accent); top: -80px; left: -60px; }
+  .orb.b { width: clamp(160px, 25vw, 340px); height: clamp(160px, 25vw, 340px); background: var(--accent-2); bottom: 10%; right: -80px; animation-delay: -6s; }
+  @keyframes sway {
+    0%,100% { transform: translate(0,0); }
+    50% { transform: translate(20px,-18px); }
+  }
+
+  .wrap {
+    position: relative; z-index: 1;
+    width: min(1200px, 100% - 2*clamp(16px, 4vw, 48px));
+    margin: 0 auto;
+  }
+
+  /* появление — только для текста */
+  .reveal { animation: fadeUp .9s cubic-bezier(.2,.7,.2,1) both; }
+  .reveal.d1 { animation-delay: .15s; }
+  .reveal.d2 { animation-delay: .3s; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* шапка */
+  header {
+    text-align: center;
+    padding: clamp(48px, 10vw, 120px) 0 clamp(32px, 6vw, 72px);
+  }
+  .eyebrow {
+    font-size: clamp(12px, 1.2vw, 14px);
+    letter-spacing: .35em; text-transform: uppercase;
+    color: var(--accent);
+  }
+  h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(32px, 6vw, 68px);
+    line-height: 1.1;
+    margin: 16px 0 20px;
+  }
+  .lead {
+    color: var(--muted);
+    font-size: clamp(16px, 1.6vw, 19px);
+    max-width: 640px; margin: 0 auto;
+  }
+
+  /* сетка карточек */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(20px, 3vw, 36px);
+  }
+  @media (min-width: 641px) and (max-width: 1024px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 1025px) {
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+  }
+
+  /* карточка: hover только для самой карточки */
+  .card {
+    background: linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 20px 50px rgba(0,0,0,.35);
+    padding: clamp(16px, 2.4vw, 28px);
+    display: flex; flex-direction: column; gap: 16px;
+    min-width: 0;
+    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(159,198,217,.55);
+    box-shadow: 0 28px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(159,198,217,.2), 0 0 40px rgba(159,198,217,.15);
+  }
+
+  /* фото: статичный контейнер 4:3, без анимаций */
+  .photo {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    border: 2px dashed rgba(159,198,217,.45);
+    border-radius: calc(var(--radius) - 6px);
+    background: rgba(255,255,255,.03);
+    overflow: hidden;
+  }
+  .photo .ph-label {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    padding: 12px; text-align: center;
+    color: var(--muted);
+    font-size: clamp(14px, 1.4vw, 15px);
+  }
+  .photo img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .card h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(22px, 2.4vw, 30px);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  .card .type {
+    font-size: clamp(14px, 1.3vw, 15px);
+    color: var(--accent);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .card p.desc {
+    color: var(--muted);
+    font-size: clamp(16px, 1.4vw, 17px);
+  }
+  .card ul {
+    list-style: none;
+    display: grid; gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--glass-border);
+  }
+  .card li {
+    font-size: clamp(15px, 1.3vw, 16px);
+    display: flex; gap: 10px;
+    overflow-wrap: anywhere;
+  }
+  .card li::before {
+    content: ""; flex: 0 0 6px; height: 6px; margin-top: .6em;
+    border-radius: 50%; background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+  }
+  .card .card-btn { margin-top: auto; align-self: flex-start; }
+
+  /* кнопки */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; min-width: 44px;
+    padding: 12px 24px;
+    border-radius: 999px;
+    border: 1px solid rgba(159,198,217,.5);
+    background: linear-gradient(135deg, rgba(159,198,217,.25), rgba(216,201,168,.15));
+    color: var(--text);
+    text-decoration: none;
+    font-size: 16px; font-weight: 500;
+    transition: background .3s, box-shadow .3s, transform .2s;
+    cursor: pointer;
+    text-align: center;
+  }
+  .btn:hover, .btn:focus-visible {
+    background: linear-gradient(135deg, rgba(159,198,217,.45), rgba(216,201,168,.3));
+    box-shadow: 0 0 24px rgba(159,198,217,.35);
+    outline: none;
+  }
+  .btn:active { transform: scale(.98); }
+
+  /* контакты */
+  .contacts {
+    margin: clamp(56px, 8vw, 110px) 0 clamp(40px, 6vw, 80px);
+    text-align: center;
+    padding: clamp(28px, 5vw, 56px) clamp(20px, 4vw, 48px);
+    background: rgba(255,255,255,.05);
+    border: 1px solid var(--glass-border);
+    border-radius: calc(var(--radius) + 8px);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  .contacts h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+  .contacts p { color: var(--muted); max-width: 560px; margin: 0 auto 24px; font-size: clamp(16px, 1.5vw, 18px); }
+  .contact-links {
+    display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+  }
+  footer {
+    text-align: center; color: var(--muted);
+    font-size: 14px; padding-bottom: 32px;
+  }
+
+  /* мобильная адаптация */
+  @media (max-width: 640px) {
+    .card .card-btn { width: 100%; align-self: stretch; }
+    .contact-links { flex-direction: column; }
+    .contact-links .btn { width: 100%; }
+    .card { padding: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+<meta name="generator" content="Free Visual HTML Editor">
+</head>
+<body>
+<div class="orb a" aria-hidden="true"></div>
+<div class="orb b" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow reveal">Магазин Своя техника</div>
+    <h1 class="reveal d1">ASKO комплект</h1>
+    <p class="lead reveal d2"><br></p>
+  </header>
+
+  <main class="grid">
+
+    <!-- 1. Посудомоечная машина -->
+    <!-- TODO: в запросе указано DSD544B, но ссылка ведёт на страницу DFI544B (артикул 746021). Уточнить модель и при необходимости заменить название и ссылку. -->
+    <article class="card">
+      <div class="photo">
+        <div class="ph-label">Фото: Asko DFI544B</div>
+        
+      </div>
+      <div class="type">Встраиваемая посудомоечная машина</div>
+      <h2>Asko DFI544B</h2>
+      <p class="desc">Встраиваемая посудомоечная машина из серии Logic с цельнометаллическим фронтом и камерой из нержавеющей стали. Вмещает 14 комплектов посуды на трёх ярусах с гибкими секциями Flexiracks и сушит методом «Турбо Комби». Работает тихо — 42 дБ.</p>
+      <ul>
+        <li>Вместимость: 14 комплектов посуды</li>
+        <li>Программ: 9, включая интенсивную, эко и гигиеническую</li>
+        <li>Класс энергопотребления, мойки и сушки: A</li>
+        <li>Расход воды: 9,4 л за цикл</li>
+        <li>Уровень шума: 42 дБ</li>
+        <li>Защита от протечек AquaSafe и блокировка KidSafe</li>
+      </ul>
+      <a class="btn card-btn" href="https://asko-russia.ru/catalog/posudomoechnye_mashiny/vstraivaemye/vstraivaemaya-posudomoechnaya-mashina-asko-dfi544b.html" target="_blank" rel="noopener">Подробнее на сайте</a>
+    </article>
+
+    <!-- 2. Стиральная машина -->
+    <article class="card">
+      <div class="photo">
+        <div class="ph-label">Фото: Asko W3096CW</div>
+        <img src="" alt="Asko W3096CW — стиральная машина" loading="lazy" onerror="this.style.display='none'">
+      </div>
+      <div class="type">Стиральная машина</div>
+      <h2>Asko W3096CW</h2>
+      <p class="desc">Стиральная машина с фронтальной загрузкой из серии Logic и барабаном объёмом 60 л. Технология Active Drum бережно обращается с тканями, а бесщёточный мотор и чугунные противовесы делают работу тише и стабильнее. Можно управлять со смартфона через ConnectLife.</p>
+      <ul>
+        <li>Максимальная загрузка: 9 кг</li>
+        <li>Скорость отжима: до 1600 об/мин</li>
+        <li>Программ: 16, включая спортивную, шерсть и быструю стирку</li>
+        <li>Класс энергопотребления, стирки и отжима: A</li>
+        <li>Уровень шума: 54 дБ при стирке, 70 дБ при отжиме</li>
+        <li>Wi-Fi-подключение (ConnectLife), освежение паром</li>
+      </ul>
+      <a class="btn card-btn" href="https://asko-russia.ru/catalog/stiralnye_mashiny/stiralnaya-mashina-asko-w3096cw.html" target="_blank" rel="noopener">Подробнее на сайте</a>
+    </article>
+
+    <!-- 3. Сушильная машина -->
+    <!-- TODO: страница https://asko-russia.ru/catalog/sushilnye_mashiny/sushilnaya-mashina-asko-t108hw.html не открылась при проверке. Заполнить описание и характеристики после проверки страницы. -->
+    <article class="card">
+      <div class="photo">
+        <div class="ph-label">Фото: Asko T108HW</div>
+        <img src="" alt="Asko T108HW — сушильная машина" loading="lazy" onerror="this.style.display='none'">
+      </div>
+      <div class="type">Сушильная машина</div>
+      <h2>Asko T108HW</h2>
+      <p class="desc">Сушильная машина ASKO для бережной сушки белья. Подробное описание модели будет добавлено после проверки данных на официальной странице. <!-- TODO: уточнить описание --></p>
+      <ul>
+        <li>Тип: сушильная машина</li>
+        <li>Производитель: ASKO</li>
+        <li>Максимальная загрузка: <!-- TODO: уточнить --></li>
+        <li>Тип сушки и программы: <!-- TODO: уточнить --></li>
+        <li>Класс энергопотребления и уровень шума: <!-- TODO: уточнить --></li>
+        <li>Размеры: <!-- TODO: уточнить --></li>
+      </ul>
+      <a class="btn card-btn" href="https://asko-russia.ru/catalog/sushilnye_mashiny/sushilnaya-mashina-asko-t108hw.html" target="_blank" rel="noopener">Подробнее на сайте</a>
+    </article>
+
+    <!-- 4. Варочная панель -->
+    <article class="card">
+      <div class="photo">
+        <div class="ph-label">Фото: Asko HI2642FBG1</div>
+        <img src="" alt="Asko HI2642FBG1 — индукционная варочная панель" loading="lazy" onerror="this.style.display='none'">
+      </div>
+      <div class="type">Индукционная варочная панель</div>
+      <h2>Asko HI2642FBG1</h2>
+      <p class="desc">Встраиваемая индукционная панель из чёрной стеклокерамики шириной 60 см. Четыре конфорки общей мощностью 7,4 кВт, сенсорный слайдер и зона Bridge для объединения конфорок. Индикация остаточного тепла и блокировка от детей повышают безопасность.</p>
+      <ul>
+        <li>Тип: индукция, стеклокерамика</li>
+        <li>Четыре конфорки, общая мощность 7,4 кВт</li>
+        <li>9 ступеней регулировки мощности</li>
+        <li>Booster, Bridge, Stop&amp;Go и таймер</li>
+        <li>Размеры панели: 60 × 52 × 5 см, ниша 56 × 49 см</li>
+        <li>Блокировка от детей и индикация остаточного тепла</li>
+      </ul>
+      <a class="btn card-btn" href="https://asko-russia.ru/catalog/varochnye-paneli/induktsionnye/varochnaya-panel-asko-hi2642fbg1.html" target="_blank" rel="noopener">Подробнее на сайте</a>
+    </article>
+
+    <!-- 5. Духовой шкаф -->
+    <article class="card">
+      <div class="photo">
+        <div class="ph-label">Фото: Asko OT26BGH</div>
+        <img src="" alt="Asko OT26BGH — духовой шкаф" loading="lazy" onerror="this.style.display='none'">
+      </div>
+      <div class="type">Духовой шкаф</div>
+      <h2>Asko OT26BGH</h2>
+      <p class="desc">Духовой шкаф из серии Essence объёмом 71 л с фронтом из чёрного стекла. Функция «Воздушный поток 360» равномерно распределяет воздух в камере, а термощуп контролирует температуру внутри блюда. Система очистки Aqua Clean поможет быстро убрать загрязнения.</p>
+      <ul>
+        <li>Объём: 71 л</li>
+        <li>12 режимов нагрева, 92 автоматические программы</li>
+        <li>Класс энергопотребления: A++</li>
+        <li>Очистка Aqua Clean (гидролитическая)</li>
+        <li>Термощуп с точностью до 1 °C</li>
+        <li>Максимальная температура: 300 °C</li>
+      </ul>
+      <!-- TODO: на странице есть противоречие: в обзоре упомянута нержавеющая сталь и 280 °C, а в характеристиках — чёрное стекло и 300 °C. В карточке использованы данные из таблицы характеристик. -->
+      <a class="btn card-btn" href="https://asko-russia.ru/catalog/dukhovye-shkafy/standartnye/dukhovoy-shkaf-asko-ot26bgh.html" target="_blank" rel="noopener">Подробнее на сайте</a>
+    </article>
+
+    <!-- 6. Микроволновая печь -->
+    <article class="card">
+      <div class="photo">
+        <div class="ph-label">Фото: Asko OM24BGH</div>
+        <img src="" alt="Asko OM24BGH — встраиваемая микроволновая печь" loading="lazy" onerror="this.style.display='none'">
+      </div>
+      <div class="type">Встраиваемая микроволновая печь</div>
+      <h2>Asko OM24BGH</h2>
+      <p class="desc">Встраиваемая микроволновая печь из серии Essence с инверторной технологией и мощностью 1000 Вт. Фронт из чёрного стекла, цветной дисплей и холодная дверца. Камера покрыта пиролитической эмалью, а очистка выполняется с помощью воды.</p>
+      <ul>
+        <li>Мощность микроволн: 1000 Вт, инверторная технология</li>
+        <li>Объём камеры: 50 л <!-- TODO: в ответе специалиста на той же странице указано «около 20 литров». Уточнить объём. --></li>
+        <li>40 автоматических программ, размораживание, режим микроволн</li>
+        <li>Класс энергопотребления: A++</li>
+        <li>Очистка Aqua Clean и пиролитическая эмаль</li>
+        <li>Размеры ниши: 45 × 56 × 55 см</li>
+      </ul>
+      <a class="btn card-btn" href="https://asko-russia.ru/catalog/mikrovolnovye_pechi/vstraivaemaya-mikrovolnovaya-pech-asko-om24bgh.html" target="_blank" rel="noopener">Подробнее на сайте</a></article></main>
+</div>
+
+<div id="fvhe-watermark" style="position:fixed!important;bottom:0!important;left:0!important;right:0!important;background:linear-gradient(90deg,#0d1520,#112040)!important;border-top:1px solid rgba(10,167,255,.45)!important;padding:8px 20px!important;text-align:center!important;font:500 12px/1.4 system-ui,-apple-system,Segoe UI,sans-serif!important;color:rgba(230,240,255,.75)!important;z-index:2147483647!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important"><span style="color:#0aa7ff;font-size:16px">✏️</span><span>Edited with <strong style="color:#4dc8ff">Free Visual HTML Editor</strong></span><span style="opacity:.35">|</span><a href="https://onlinegratis.net/buy/free-html-editor.php?src=watermark" target="_blank" rel="noopener" style="color:#f5b432;text-decoration:none;font-weight:700">⭐ Upgrade to PRO</a></div>
+</body></html>
